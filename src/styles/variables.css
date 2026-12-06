@@ -1,0 +1,32 @@
+:root {
+    /* Brand colors */
+    --color-primary: #087BB8;
+    --color-primary-dark: #073B6B;
+    --color-primary-light: #DCEFFC;
+    --color-accent: #F4DE19;
+
+    /* Typography */
+    --font-primary: 'Nunito', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+
+    /* Layout */
+    --container-width: 1280px;
+    --header-height: 80px;
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 600ms ease;
+}

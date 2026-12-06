@@ -1,0 +1,37 @@
+/* Day theme — Default */
+:root {
+    color-scheme: light;
+
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F5FAFE;
+    --bg-card: #FFFFFF;
+
+    --text-primary: #073B6B;
+    --text-secondary: #536579;
+    --text-muted: #64748B;
+
+    --border-color: #E2EDF5;
+    --header-bg: rgba(255, 255, 255, 0.9);
+
+    --shadow-sm: 0 4px 12px rgba(7, 59, 107, 0.06);
+    --shadow-md: 0 8px 24px rgba(7, 59, 107, 0.10);
+}
+
+/* Night theme */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-primary: #0B1726;
+    --bg-secondary: #101F33;
+    --bg-card: #16283E;
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #B5C5D8;
+    --text-muted: #94A3B8;
+
+    --border-color: #253B52;
+    --header-bg: rgba(11, 23, 38, 0.9);
+
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
