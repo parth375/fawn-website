@@ -1,0 +1,133 @@
+---
+import { Sun, Moon } from '@lucide/astro';
+---
+
+<button
+    type="button"
+    class="theme-toggle"
+    data-theme-toggle
+    aria-label="Switch to dark mode"
+    aria-pressed="false"
+>
+    <span class="moon-icon">
+        <Moon size={21} aria-hidden="true" />
+    </span>
+
+    <span class="sun-icon">
+        <Sun size={21} aria-hidden="true" />
+    </span>
+</button>
+
+<script>
+    const root = document.documentElement;
+    const toggles = document.querySelectorAll<HTMLButtonElement>(
+        '[data-theme-toggle]'
+    );
+
+    function updateTheme(theme: 'light' | 'dark') {
+        root.dataset.theme = theme;
+
+        try {
+            localStorage.setItem('fawn-theme', theme);
+        } catch {
+            // Theme switching remains functional without storage.
+        }
+
+        document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute(
+                'content',
+                theme === 'dark' ? '#0B1726' : '#FFFFFF'
+            );
+
+        toggles.forEach((toggle) => {
+            toggle.setAttribute(
+                'aria-label',
+                theme === 'dark'
+                    ? 'Switch to light mode'
+                    : 'Switch to dark mode'
+            );
+
+            toggle.setAttribute(
+                'aria-pressed',
+                String(theme === 'dark')
+            );
+        });
+    }
+
+    updateTheme(
+        root.dataset.theme === 'dark' ? 'dark' : 'light'
+    );
+
+    toggles.forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            const nextTheme =
+                root.dataset.theme === 'dark' ? 'light' : 'dark';
+
+            updateTheme(nextTheme);
+        });
+    });
+</script>
+
+<style>
+    .theme-toggle {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-full);
+        background-color: var(--bg-card);
+        color: var(--text-primary);
+
+        transition:
+            background-color var(--transition-normal),
+            border-color var(--transition-normal),
+            transform var(--transition-normal);
+    }
+
+    .theme-toggle:hover {
+        background-color: var(--bg-secondary);
+        border-color: var(--color-primary);
+    }
+
+    .theme-toggle:active {
+        transform: scale(0.95);
+    }
+
+    .sun-icon,
+    .moon-icon {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        transition:
+            opacity var(--transition-normal),
+            transform var(--transition-normal);
+    }
+
+    .moon-icon {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+
+    .sun-icon {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.5);
+    }
+
+    :global([data-theme="dark"]) .moon-icon {
+        opacity: 0;
+        transform: rotate(90deg) scale(0.5);
+    }
+
+    :global([data-theme="dark"]) .sun-icon {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+        color: var(--color-accent);
+    }
+</style>
