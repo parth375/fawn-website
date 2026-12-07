@@ -1,23 +1,75 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '@fontsource-variable/nunito';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+import '../styles/variables.css';
+import '../styles/themes.css';
+import '../styles/global.css';
+import '../styles/animations.css';
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const {
+    title = "Dr. Rahul Chauhan - Pediatrician in Ghaziabad | Fawn Clinic",
+    description = "Fawn Newborn and Child Clinic in Pandav Nagar, Ghaziabad. Consult Dr. Rahul Chauhan (MBBS, DCH), an experienced child doctor with 21+ years of experience in Pediatrics and Neonatology. Newborn care, vaccinations, child health and development."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-IN">
+    <head>
+        <!-- Essential metadata -->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <!-- Search Engine Optimization -->
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="robots" content="index, follow" />
+
+        <!-- Open Graph metadata -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:site_name" content="Fawn Newborn and Child Clinic" />
+        <meta property="og:locale" content="en_IN" />
+
+        <!-- Social media metadata -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+
+        <!-- Browser appearance -->
+        <meta name="theme-color" content="#FFFFFF" />
+        <meta name="color-scheme" content="light dark" />
+
+        <!-- Theme initialization -->
+        <script is:inline>
+            try {
+                const savedTheme = localStorage.getItem("fawn-theme");
+
+                const theme = savedTheme === "dark"
+                    ? "dark"
+                    : "light";
+
+                document.documentElement.dataset.theme = theme;
+
+                document
+                    .querySelector('meta[name="theme-color"]')
+                    ?.setAttribute(
+                        "content",
+                        theme === "dark" ? "#0B1726" : "#FFFFFF"
+                    );
+
+            } catch {
+                document.documentElement.dataset.theme = "light";
+            }
+        </script>
+    </head>
+
+    <body>
+        <slot />
+    </body>
+</html>

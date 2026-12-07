@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+
+import lightLogo from '../../assets/logo/fawn-logo-light.png';
+import darkLogo from '../../assets/logo/fawn-logo-dark.png';
+import { clinic } from '../../data/clinic';
+
+import AppointmentButton from './AppointmentButton.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+---
+
+<header class="site-header" id="site-header">
+    <div class="container header-container">
+
+    <a href="#home" class="brand" aria-label={`${clinic.name} - Home`}>
+    <Image
+        src={lightLogo}
+        alt=""
+        class="brand-logo logo-light"
+        width={500}
+        format="webp"
+        loading="eager"
+    />
+
+    <Image
+        src={darkLogo}
+        alt=""
+        class="brand-logo logo-dark"
+        width={500}
+        format="webp"
+        loading="eager"
+    />
+</a>
+
+        <div class="header-actions">
+
+            <ThemeToggle />
+
+            <div class="desktop-appointment">
+                <AppointmentButton />
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+<script>
+    const header = document.getElementById('site-header');
+
+    function updateHeader() {
+        header?.classList.toggle(
+            'is-scrolled',
+            window.scrollY > 12
+        );
+    }
+
+    window.addEventListener('scroll', updateHeader, {
+        passive: true,
+    });
+
+    updateHeader();
+</script>
+
+<style>
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+
+        background: var(--header-bg);
+        border-bottom: 1px solid #EAF2F8;
+
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+        transition:
+            background-color 350ms,
+            box-shadow 300ms,
+            border-color 350ms;
+    }
+
+    .site-header.is-scrolled {
+        box-shadow: 0 6px 26px #0A355012;
+    }
+
+    .header-container {
+        height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .brand {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .brand-logo {
+        width: 250px;
+        height: auto;
+        background: transparent;
+        mix-blend-mode: normal;
+    }
+     /* Adaptive logo */
+
+    .logo-light {
+        display: block;
+    }
+
+    .logo-dark {
+        display: none;
+    }
+
+    :global([data-theme="dark"]) .logo-light {
+        display: none;
+    }
+
+    :global([data-theme="dark"]) .logo-dark {
+        display: block;
+    }
+    
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    :global([data-theme="dark"]) .site-header {
+        border-color: #2B4054;
+    }
+
+    @media (max-width: 650px) {
+        .header-container {
+            height: 70px;
+        }
+
+        .brand-logo {
+            width: 180px;
+        }
+
+        .header-actions {
+            gap: 8px;
+        }
+
+        .desktop-appointment {
+            display: none;
+        }
+    }
+</style>

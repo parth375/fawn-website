@@ -1,11 +1,31 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Header from '../components/common/Header.astro';
+import ScrollNavigation from '../components/common/ScrollNavigation.astro';
+import MobileAppointmentBar from '../components/common/MobileAppointmentBar.astro';
+
+import Hero from '../components/sections/Hero.astro';
 ---
 
 <Layout>
-	<Welcome />
+    <Header />
+
+    <ScrollNavigation />
+
+    <main>
+        <Hero />
+    </main>
+
+    <MobileAppointmentBar />
 </Layout>
+
+<style>
+    @media (max-width: 650px) {
+        main {
+            padding-bottom: calc(
+                69px + env(safe-area-inset-bottom, 0px)
+            );
+        }
+    }
+</style>

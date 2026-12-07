@@ -1,0 +1,199 @@
+---
+import { navigation } from '../../data/navigation';
+---
+
+<nav class="dots" aria-label="Page sections">
+    {
+        navigation.map((item, index) => (
+            <a
+                href={item.href}
+                aria-label={item.label}
+                class:list={[{ active: index === 0 }]}
+                aria-current={index === 0 ? 'location' : undefined}
+            >
+                <span>{item.label}</span>
+            </a>
+        ))
+    }
+</nav>
+
+<script>
+    const links = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>('.dots a')
+    );
+
+    const sections = links
+        .map((link) =>
+            document.getElementById(link.hash.slice(1))
+        )
+        .filter((section): section is HTMLElement => section !== null);
+
+    function updateActiveSection() {
+        if (!sections.length) return;
+
+        let active = sections[0];
+
+        for (const section of sections) {
+            if (
+                section.getBoundingClientRect().top <
+                window.innerHeight * 0.48
+            ) {
+                active = section;
+            }
+        }
+
+        // Ensure the final section becomes active at the page bottom.
+        const pageHeight = document.documentElement.scrollHeight;
+
+        if (
+            pageHeight > window.innerHeight &&
+            window.scrollY + window.innerHeight >= pageHeight - 2
+        ) {
+            active = sections[sections.length - 1];
+        }
+
+        links.forEach((link) => {
+            const isActive = link.hash === `#${active.id}`;
+
+            link.classList.toggle('active', isActive);
+
+            if (isActive) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveSection, {
+        passive: true,
+    });
+
+    window.addEventListener('resize', updateActiveSection);
+
+    updateActiveSection();
+</script>
+
+<style>
+    .dots {
+        position: fixed;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 25;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 15px;
+    }
+
+    .dots a {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 30px;
+        height: 28px;
+    }
+
+    .dots a::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+
+        border-radius: 50%;
+        background: #A9C1D2;
+
+        transition:
+            width 250ms,
+            height 250ms,
+            background-color 300ms,
+            box-shadow 300ms;
+    }
+
+    .dots a.active::after {
+        width: 12px;
+        height: 12px;
+
+        background: var(--theme-blue);
+        box-shadow: 0 0 0 4px #DCEFFC;
+    }
+
+    .dots span {
+        position: absolute;
+        right: 35px;
+
+        white-space: nowrap;
+        background: var(--bg-card);
+        color: var(--text-primary);
+
+        border-radius: 20px;
+        padding: 3px 11px;
+
+        font-size: 11px;
+        font-weight: 700;
+
+        opacity: 0;
+        pointer-events: none;
+
+        box-shadow: 0 2px 14px #0B375119;
+        transform: translateX(4px);
+
+        transition:
+            opacity 200ms,
+            transform 250ms,
+            background-color 350ms,
+            color 350ms;
+    }
+
+    .dots a.active span,
+    .dots a:hover span,
+    .dots a:focus-visible span {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Dark mode */
+
+    :global([data-theme="dark"]) .dots a.active::after {
+        box-shadow: 0 0 0 4px #28465E;
+    }
+
+    /* Tablet */
+
+    @media (max-width: 900px) {
+        .dots {
+            right: 4px;
+        }
+
+        .dots span {
+            display: none;
+        }
+    }
+
+    /* Mobile — navigation remains visible */
+
+    @media (max-width: 650px) {
+        .dots {
+            right: 0;
+            gap: 8px;
+        }
+
+        .dots a {
+            width: 24px;
+            height: 30px;
+        }
+
+        .dots a::after {
+            width: 7px;
+            height: 7px;
+        }
+
+        .dots a.active::after {
+            width: 10px;
+            height: 10px;
+        }
+    }
+</style>
