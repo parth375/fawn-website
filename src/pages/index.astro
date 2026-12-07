@@ -1,12 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/common/Header.astro';
+import ScrollNavigation from '../components/common/ScrollNavigation.astro';
+import MobileAppointmentBar from '../components/common/MobileAppointmentBar.astro';
 ---
 
 <Layout>
     <Header />
 
+    <ScrollNavigation />
+
     <main id="home">
         <!-- Website sections will be added here -->
     </main>
+
+    <MobileAppointmentBar />
 </Layout>
+
+<style>
+    @media (max-width: 650px) {
+        main {
+            padding-bottom: calc(
+                69px + env(safe-area-inset-bottom, 0px)
+            );
+        }
+    }
+</style>

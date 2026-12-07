@@ -1,0 +1,76 @@
+---
+import { Phone } from '@lucide/astro';
+import { clinic } from '../../data/clinic';
+---
+
+<div class="mobilebar">
+
+    <a href="#contact" class="btn outline">
+        Clinic &amp; timings
+    </a>
+
+    <a href={clinic.contact.phoneLink} class="btn">
+        <Phone size={18} strokeWidth={1.65} aria-hidden="true" />
+        Call to Book
+    </a>
+
+</div>
+
+<style>
+    .mobilebar {
+        display: none;
+    }
+
+    @media (max-width: 650px) {
+        .mobilebar {
+            position: fixed;
+            display: flex;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 30;
+
+            background: var(--bg-primary);
+            padding: 10px 15px
+                calc(10px + env(safe-area-inset-bottom));
+
+            border-top: 1px solid var(--border-color);
+            gap: 10px;
+
+            transition:
+                background-color 350ms ease,
+                border-color 350ms ease;
+        }
+
+        .btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            min-height: 48px;
+            padding: 12px 8px;
+            border: 1px solid var(--color-primary);
+            border-radius: var(--radius-full);
+
+            background: var(--color-primary);
+            color: #FFFFFF;
+
+            font-size: 14px;
+            font-weight: 750;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .outline {
+            background: transparent;
+            color: var(--text-primary);
+            border-color: #9DCCE9;
+        }
+    }
+
+    :global([data-theme="dark"]) .outline {
+        border-color: #557E9C;
+    }
+</style>

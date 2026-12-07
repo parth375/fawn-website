@@ -1,91 +1,100 @@
-/* Fade in */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
+/* V6 — Hero entrance animation */
 
-/* Fade in with upward movement */
-@keyframes fadeInUp {
+@keyframes fawnEnter {
     from {
         opacity: 0;
-        transform: translateY(24px);
+        transform: translateY(16px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Gentle floating movement */
-@keyframes float {
+/* V6 — Floating decorative elements */
+
+@keyframes fawnFloat {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
-        transform: translateY(-8px);
+        transform: translateY(-5px);
     }
 }
 
-/* Reusable animation classes */
-.animate-fade-in {
-    animation: fadeIn 600ms ease both;
+/* V6 — Organic background movement */
+
+@keyframes fawnBlob {
+    0%, 100% {
+        border-radius: 45% 55% 40% 60% / 45% 42% 58% 55%;
+    }
+
+    50% {
+        border-radius: 48% 52% 43% 57% / 48% 45% 55% 52%;
+    }
 }
 
-.animate-fade-up {
-    animation: fadeInUp 700ms ease both;
+/* V6 — Gallery image zoom */
+
+@keyframes fawnZoom {
+    from {
+        scale: 1;
+    }
+
+    to {
+        scale: 1.025;
+    }
 }
 
-.animate-float {
-    animation: float 6s ease-in-out infinite;
+/* V6 — Theme icon transition */
+
+@keyframes themeIn {
+    from {
+        opacity: 0.3;
+        transform: rotate(-20deg) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
-/* Scroll-triggered reveal */
-.motion-ready .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-        opacity 700ms ease,
-        transform 700ms ease;
-}
+/* V6 — Scroll-triggered entrance */
 
-.motion-ready .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
+@media (prefers-reduced-motion: no-preference) {
+    .motion-ready .reveal {
+        opacity: 0;
+        translate: 0 16px;
 
-/* Staggered animation delays */
-.delay-1 {
-    animation-delay: 100ms;
-}
+        transition:
+            opacity 0.65s ease,
+            translate 0.65s cubic-bezier(0.2, 0.65, 0.25, 1);
 
-.delay-2 {
-    animation-delay: 200ms;
-}
+        transition-delay: var(--reveal-delay, 0ms);
+    }
 
-.delay-3 {
-    animation-delay: 300ms;
-}
-
-.delay-4 {
-    animation-delay: 400ms;
+    .motion-ready .reveal.revealed {
+        opacity: 1;
+        translate: 0 0;
+    }
 }
 
 /* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 
     .motion-ready .reveal {
         opacity: 1;
-        transform: none;
+        translate: none;
     }
 }

@@ -2,11 +2,11 @@
     /* Brand colors */
     --color-primary: #087BB8;
     --color-primary-dark: #073B6B;
-    --color-primary-light: #DCEFFC;
+    --color-primary-light: #E6F4FD;
     --color-accent: #F4DE19;
 
     /* Typography */
-   --font-primary: 'Nunito Variable', sans-serif;
+    --font-primary: 'Nunito Variable', 'Avenir Next', 'Segoe UI', Arial, sans-serif;
 
     /* Spacing */
     --spacing-xs: 0.5rem;
@@ -22,8 +22,8 @@
     --radius-full: 9999px;
 
     /* Layout */
-    --container-width: 1280px;
-    --header-height: 80px;
+    --container-width: 1240px;
+    --header-height: 90px;
 
     /* Transitions */
     --transition-fast: 150ms ease;
