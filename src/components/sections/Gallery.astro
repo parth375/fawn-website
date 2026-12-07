@@ -1,0 +1,622 @@
+---
+import { Image } from 'astro:assets';
+import { ChevronLeft, ChevronRight } from '@lucide/astro';
+
+import clinic1 from '../../assets/clinic/clinic_1.jpeg';
+import clinic2 from '../../assets/clinic/clinic_2.jpeg';
+import clinic3 from '../../assets/clinic/clinic_3.jpeg';
+import clinic4 from '../../assets/clinic/clinic_4.jpeg';
+import clinic5 from '../../assets/clinic/clinic_5.jpeg';
+import clinic6 from '../../assets/clinic/clinic_6.jpeg';
+import clinic7 from '../../assets/clinic/clinic_7.jpeg';
+import clinic8 from '../../assets/clinic/clinic_8.jpeg';
+import clinic9 from '../../assets/clinic/clinic_9.jpeg';
+
+const photos = [
+    clinic1,
+    clinic2,
+    clinic3,
+    clinic4,
+    clinic5,
+    clinic6,
+    clinic7,
+    clinic8,
+    clinic9,
+];
+---
+
+<section id="gallery" class="section gallery">
+
+    <div class="container">
+
+        <!-- Section heading -->
+
+        <div class="sectionhead reveal">
+
+            <div class="eyebrow">
+                INSIDE FAWN
+            </div>
+
+            <h2>A little space for little ones.</h2>
+
+            <p>
+                Take a look inside our clinic in Ghaziabad.
+            </p>
+
+        </div>
+
+        <!-- Gallery slideshow -->
+
+        <div
+            class="gallery-viewport reveal"
+            role="region"
+            aria-label="Clinic photo slideshow"
+            data-gallery
+        >
+
+            <div class="gallerygrid">
+
+                {
+                    photos.map((photo, index) => (
+                        <figure
+                            class:list={[
+                                'galleryitem',
+                                {
+                                    'is-active': index === 0,
+                                    'is-prev': index === photos.length - 1,
+                                    'is-next': index === 1,
+                                }
+                            ]}
+                            aria-hidden={index !== 0}
+                        >
+                            <Image
+                                src={photo}
+                                alt={`Inside Fawn Newborn and Child Clinic - photograph ${index + 1}`}
+                                widths={[480, 768, 1080, 1440]}
+                                sizes="(min-width: 2000px) 1188px, (min-width: 1440px) calc(66vw - 132px), (min-width: 1200px) 820px, (max-width: 650px) 90vw, 940px"
+                                format="webp"
+                                quality={85}
+                                loading="lazy"
+                            />
+                        </figure>
+                    ))
+                }
+
+            </div>
+
+            <!-- Previous photograph -->
+
+            <button
+                type="button"
+                class="gallery-arrow gallery-prev"
+                aria-label="Previous clinic photo"
+            >
+                <ChevronLeft
+                    size={23}
+                    aria-hidden="true"
+                />
+            </button>
+
+            <!-- Next photograph -->
+
+            <button
+                type="button"
+                class="gallery-arrow gallery-next"
+                aria-label="Next clinic photo"
+            >
+                <ChevronRight
+                    size={23}
+                    aria-hidden="true"
+                />
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+    const gallery = document.querySelector<HTMLElement>(
+        '[data-gallery]'
+    );
+
+    if (gallery) {
+
+        const slides = Array.from(
+            gallery.querySelectorAll<HTMLElement>(
+                '.galleryitem'
+            )
+        );
+
+        const previous = gallery.querySelector<HTMLButtonElement>(
+            '.gallery-prev'
+        );
+
+        const next = gallery.querySelector<HTMLButtonElement>(
+            '.gallery-next'
+        );
+
+        const motionPreference = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        );
+
+        let slideIndex = 0;
+        let timer: number | undefined;
+
+        let isVisible = false;
+        let isHovered = false;
+        let hasFocus = false;
+
+        /* Update photograph positions */
+
+        function showSlide() {
+
+            const previousIndex =
+                (slideIndex - 1 + slides.length)
+                % slides.length;
+
+            const nextIndex =
+                (slideIndex + 1)
+                % slides.length;
+
+            slides.forEach((slide, index) => {
+
+                const active = index === slideIndex;
+
+                slide.classList.toggle(
+                    'is-active',
+                    active
+                );
+
+                slide.classList.toggle(
+                    'is-prev',
+                    index === previousIndex
+                );
+
+                slide.classList.toggle(
+                    'is-next',
+                    index === nextIndex
+                );
+
+                slide.setAttribute(
+                    'aria-hidden',
+                    String(!active)
+                );
+
+            });
+        }
+
+        /* Move between photographs */
+
+        function advance(direction: number) {
+
+            if (!slides.length) return;
+
+            slideIndex =
+                (slideIndex + direction + slides.length)
+                % slides.length;
+
+            showSlide();
+        }
+
+        /* Stop automatic rotation */
+
+        function stopGallery() {
+
+            window.clearInterval(timer);
+
+            timer = undefined;
+        }
+
+        /* Start automatic rotation */
+
+        function restartGallery() {
+
+            stopGallery();
+
+            if (
+                motionPreference.matches ||
+                document.hidden ||
+                !isVisible ||
+                isHovered ||
+                hasFocus ||
+                slides.length < 2
+            ) {
+                return;
+            }
+
+            timer = window.setInterval(() => {
+                advance(1);
+            }, 4000);
+        }
+
+        /* Previous button */
+
+        previous?.addEventListener('click', () => {
+
+            advance(-1);
+
+            restartGallery();
+        });
+
+        /* Next button */
+
+        next?.addEventListener('click', () => {
+
+            advance(1);
+
+            restartGallery();
+        });
+
+        /* Keyboard navigation */
+
+        gallery.addEventListener('keydown', (event) => {
+
+            if (event.key === 'ArrowLeft') {
+
+                event.preventDefault();
+
+                advance(-1);
+
+                restartGallery();
+            }
+
+            if (event.key === 'ArrowRight') {
+
+                event.preventDefault();
+
+                advance(1);
+
+                restartGallery();
+            }
+        });
+
+        /* Pause during mouse interaction */
+
+        gallery.addEventListener('pointerenter', (event) => {
+
+            if (event.pointerType === 'mouse') {
+
+                isHovered = true;
+
+                stopGallery();
+            }
+        });
+
+        gallery.addEventListener('pointerleave', () => {
+
+            isHovered = false;
+
+            restartGallery();
+        });
+
+        /* Pause during keyboard interaction */
+
+        gallery.addEventListener('focusin', () => {
+
+            hasFocus = true;
+
+            stopGallery();
+        });
+
+        gallery.addEventListener('focusout', (event) => {
+
+            if (
+                !(event.relatedTarget instanceof Node) ||
+                !gallery.contains(event.relatedTarget)
+            ) {
+
+                hasFocus = false;
+
+                restartGallery();
+            }
+        });
+
+        /* Pause when gallery is outside the viewport */
+
+        if ('IntersectionObserver' in window) {
+
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+
+                    isVisible = entry.isIntersecting;
+
+                    restartGallery();
+                },
+                {
+                    threshold: 0.15,
+                }
+            );
+
+            observer.observe(gallery);
+
+        } else {
+
+            isVisible = true;
+        }
+
+        /* Pause when browser tab is inactive */
+
+        document.addEventListener(
+            'visibilitychange',
+            restartGallery
+        );
+
+        /* Respect reduced-motion preferences */
+
+        motionPreference.addEventListener(
+            'change',
+            restartGallery
+        );
+
+        /* Initialize gallery */
+
+        showSlide();
+
+        restartGallery();
+    }
+</script>
+
+<style>
+    /* Section background */
+
+    .gallery {
+        background: transparent;
+    }
+
+    /* Gallery viewport */
+
+    .gallery-viewport {
+        position: relative;
+
+        width: 100%;
+        max-width: 940px;
+        margin: auto;
+
+        overflow: hidden;
+        isolation: isolate;
+
+        background: transparent;
+        border-radius: 24px;
+    }
+
+    .gallerygrid {
+        position: relative;
+
+        width: 100%;
+        height: clamp(270px, 49vw, 590px);
+    }
+
+    /* Individual photographs */
+
+    .galleryitem {
+        position: absolute;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+        margin: 0;
+
+        opacity: 0;
+        overflow: hidden;
+        pointer-events: none;
+
+        border-radius: 24px;
+        background: transparent;
+
+        transition: opacity 900ms ease;
+    }
+
+    .galleryitem.is-active {
+        opacity: 1;
+        z-index: 1;
+    }
+
+    .galleryitem img {
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        object-position: center;
+
+        background: transparent;
+    }
+
+    /* Navigation arrows */
+
+    .gallery-arrow {
+        position: absolute;
+        top: 50%;
+
+        transform: translateY(-50%);
+
+        z-index: 5;
+
+        width: 44px;
+        height: 44px;
+
+        display: grid;
+        place-items: center;
+
+        padding: 0;
+
+        border: 1px solid #ffffff80;
+        border-radius: 50%;
+
+        background: #ffffffee;
+        color: #073b6b;
+
+        box-shadow: 0 3px 12px #0002;
+
+        cursor: pointer;
+
+        transition: background-color 200ms ease;
+    }
+
+    .gallery-arrow:hover {
+        background: #ffffff;
+    }
+
+    .gallery-prev {
+        left: 16px;
+    }
+
+    .gallery-next {
+        right: 16px;
+    }
+
+    /* Subtle photograph zoom */
+
+    @media (prefers-reduced-motion: no-preference) {
+
+        .galleryitem.is-active img {
+            animation: fawnZoom 5s ease-out both;
+        }
+    }
+
+    /* Mobile — existing approved layout */
+
+    @media (max-width: 650px) {
+
+        .gallery .container {
+            padding-right: 10px;
+        }
+
+        .gallerygrid {
+            height: clamp(240px, 72vw, 380px);
+        }
+
+        .gallery-viewport,
+        .galleryitem {
+            border-radius: 18px;
+        }
+
+        .gallery-arrow {
+            width: 44px;
+            height: 44px;
+        }
+
+        .gallery-prev {
+            left: 10px;
+        }
+
+        .gallery-next {
+            right: 10px;
+        }
+    }
+
+    /* Cinematic carousel — large desktop only */
+
+    @media (min-width: 1200px) {
+
+        .gallery-viewport {
+            max-width: 1240px;
+
+            overflow: hidden;
+            border-radius: 0;
+        }
+
+        .gallerygrid {
+            height: auto;
+            aspect-ratio: 1224 / 435;
+        }
+
+        /* Default photograph position */
+
+        .galleryitem {
+            inset: auto;
+
+            top: 50%;
+            left: 50%;
+
+            width: 66%;
+            height: 100%;
+
+            opacity: 0;
+            z-index: 0;
+
+            transform:
+                translate(-50%, -50%)
+                scale(0.72);
+
+            transition:
+                opacity 900ms ease,
+                transform 900ms cubic-bezier(
+                    0.22, 1, 0.36, 1
+                );
+        }
+
+        /* Featured photograph */
+
+        .galleryitem.is-active {
+            opacity: 1;
+            z-index: 3;
+
+            transform:
+                translate(-50%, -50%)
+                scale(1);
+        }
+
+        /* Previous photograph preview */
+
+        .galleryitem.is-prev {
+            opacity: 1;
+            z-index: 1;
+
+            transform:
+                translate(-50%, -50%)
+                translateX(-40%)
+                scale(0.72);
+        }
+
+        /* Next photograph preview */
+
+        .galleryitem.is-next {
+            opacity: 1;
+            z-index: 1;
+
+            transform:
+                translate(-50%, -50%)
+                translateX(40%)
+                scale(0.72);
+        }
+
+        /* Arrows inside featured photograph */
+
+        .gallery-prev {
+            left: calc(17% + 6px);
+        }
+
+        .gallery-next {
+            right: calc(17% + 6px);
+        }
+    }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .galleryitem {
+            transition: none;
+        }
+
+        .galleryitem img {
+            animation: none;
+        }
+    }
+    /* Fluid gallery on larger desktop screens */
+
+    @media (min-width: 1440px) {
+        .gallery .container {
+            width: calc(100% - 300px);
+            max-width: 1800px;
+        }
+
+        .gallery-viewport {
+            max-width: none;
+        }
+    }
+</style>
