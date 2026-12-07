@@ -1,0 +1,261 @@
+---
+import {
+    Baby,
+    Stethoscope,
+    Syringe,
+    Sprout,
+    Apple,
+    Heart,
+} from '@lucide/astro';
+
+import { services } from '../../data/services';
+
+const serviceIcons = {
+    'newborn-care': Baby,
+    'general-pediatrics': Stethoscope,
+    'vaccination': Syringe,
+    'growth-development': Sprout,
+    'nutrition-childcare': Apple,
+    'parental-counseling': Heart,
+};
+---
+
+<section id="services" class="section services">
+
+    <div class="container">
+
+        <div class="sectionhead reveal">
+
+            <div class="eyebrow">
+                OUR SERVICES
+            </div>
+
+            <h2>Care for every little milestone.</h2>
+
+            <p>
+                From newborn care to adolescence,
+                supporting your child's health at every stage.
+            </p>
+
+        </div>
+
+        <div class="service-grid">
+
+            {
+                services.map((service, index) => {
+                    const Icon = serviceIcons[service.id];
+
+                    return (
+                        <article
+                            class="service reveal"
+                            style={`--reveal-delay: ${(index % 3) * 65}ms`}
+                        >
+                            <Icon
+                                class="service-icon"
+                                strokeWidth={1.65}
+                                aria-hidden="true"
+                            />
+
+                            <h3>{service.title}</h3>
+
+                            <p>{service.description}</p>
+                        </article>
+                    );
+                })
+            }
+
+        </div>
+
+        <div class="center reveal">
+
+            <a class="btn" href="#contact">
+                Book a Consultation →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    /* Section background */
+
+    .services {
+        background: var(--bg-secondary);
+        transition: background-color 350ms ease;
+    }
+
+    /* Service grid */
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    /* Service cards */
+
+    .service {
+        background: var(--bg-card);
+        border: 1px solid #e3eef6;
+        border-radius: 24px;
+
+        padding: 30px;
+        min-height: 210px;
+
+        transition:
+            transform 300ms ease,
+            box-shadow 300ms ease,
+            background-color 350ms,
+            border-color 350ms;
+    }
+
+    .service-icon {
+        width: 38px;
+        height: 38px;
+
+        color: var(--theme-blue);
+        margin-bottom: 18px;
+
+        transition: transform 300ms ease;
+    }
+
+    .service p {
+        font-size: 15px;
+        margin-top: 10px;
+    }
+
+    /* Consultation action */
+
+    .center {
+        text-align: center;
+        margin-top: 36px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid var(--color-primary);
+        border-radius: var(--radius-full);
+
+        padding: 13px 23px;
+        min-height: 48px;
+
+        font-weight: 750;
+        line-height: 1.3;
+
+        background: var(--color-primary);
+        color: #ffffff;
+
+        transition:
+            transform 220ms ease,
+            background-color 300ms ease,
+            box-shadow 220ms ease;
+    }
+
+    .btn:hover {
+        background: #05669d;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 20px #087bb826;
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+
+    /* V6 hover effects */
+
+    @media (hover: hover) {
+        .service:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 32px #103b6012;
+        }
+
+        .service:hover .service-icon {
+            transform: translateY(-3px) scale(1.06);
+        }
+    }
+
+    /* Dark mode */
+
+    :global([data-theme="dark"]) .service {
+        border-color: #38536b;
+    }
+
+    /* Combine reveal and hover transitions */
+
+    :global(.motion-ready) .service.reveal {
+        transition:
+            opacity 650ms ease,
+            translate 650ms cubic-bezier(0.2, 0.65, 0.25, 1),
+            transform 300ms ease,
+            box-shadow 300ms ease,
+            background-color 350ms,
+            border-color 350ms;
+
+        transition-delay:
+            var(--reveal-delay, 0ms),
+            var(--reveal-delay, 0ms),
+            0ms, 0ms, 0ms, 0ms;
+    }
+
+    /* Tablet — V6 */
+
+    @media (max-width: 900px) {
+        .service-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* Mobile — V6 */
+
+    @media (max-width: 650px) {
+        .services .container {
+            padding-right: 10px;
+        }
+
+        .service-grid {
+            gap: 10px;
+        }
+
+        .service {
+            padding: 18px;
+            min-height: 0;
+        }
+
+        .service h3 {
+            font-size: 18px;
+        }
+
+        .service p {
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 12px 17px;
+            font-size: 14px;
+        }
+    }
+
+    /* Narrow mobile protection */
+
+    @media (max-width: 360px) {
+        .service-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+        .service:hover,
+        .service:hover .service-icon,
+        .btn:hover,
+        .btn:active {
+            transform: none;
+        }
+    }
+</style>

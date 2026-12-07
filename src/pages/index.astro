@@ -1,7 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
+import About from '../components/sections/About.astro';
 import Header from '../components/common/Header.astro';
+import Services from '../components/sections/Services.astro';
+import Doctor from '../components/sections/Doctor.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Contact from '../components/sections/Contact.astro';
+import Footer from '../components/layout/Footer.astro';
 import ScrollNavigation from '../components/common/ScrollNavigation.astro';
 import MobileAppointmentBar from '../components/common/MobileAppointmentBar.astro';
 
@@ -15,8 +20,13 @@ import Hero from '../components/sections/Hero.astro';
 
     <main>
         <Hero />
+        <About />
+        <Services />
+        <Doctor />
+        <Gallery />
+        <Contact />
     </main>
-
+    <Footer />
     <MobileAppointmentBar />
 </Layout>
 

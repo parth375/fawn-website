@@ -1,0 +1,696 @@
+---
+import { Image } from 'astro:assets';
+
+import {
+    Phone,
+    MapPin,
+    Navigation,
+    Clock,
+    ArrowUp,
+    ArrowUpRight,
+} from '@lucide/astro';
+
+import { clinic } from '../../data/clinic';
+import { navigation } from '../../data/navigation';
+
+import logo from '../../assets/logo/fawn-logo-dark.png';
+
+const currentYear = new Date().getFullYear();
+
+const shortAddress = [
+    clinic.address.locality,
+    clinic.address.area,
+    clinic.address.city,
+    clinic.address.state,
+].join(', ');
+---
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <!-- Brand -->
+
+            <div class="footer-brand">
+
+                <a
+                    href="#home"
+                    class="footer-logo"
+                    aria-label={`${clinic.name} — Home`}
+                >
+                    <Image
+                        src={logo}
+                        alt={clinic.name}
+                        width={500}
+                        format="webp"
+                        loading="lazy"
+                    />
+                </a>
+
+                <h3 class="footer-tagline">
+                    Little smiles.<br />
+                    Healthy futures.
+                </h3>
+
+                <p class="footer-description">
+                    Pediatrics & Neonatology
+                </p>
+
+            </div>
+
+            <!-- Plan your visit -->
+
+            <div class="footer-contact">
+
+                <h3 class="footer-heading">
+                    Plan your visit
+                </h3>
+
+                <a
+                    class="footer-contact-link footer-phone"
+                    href={clinic.contact.phoneLink}
+                >
+                    <Phone size={18} aria-hidden="true" />
+
+                    <span>
+                        {clinic.contact.phone}
+                    </span>
+                </a>
+
+                <div class="footer-address">
+
+                    <MapPin size={19} aria-hidden="true" />
+
+                    <address>
+                        {shortAddress}
+                    </address>
+
+                </div>
+
+                <a
+                    class="footer-contact-link"
+                    href={clinic.maps.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <Navigation size={17} aria-hidden="true" />
+
+                    <span>Get Directions</span>
+
+                    <ArrowUpRight
+                        size={14}
+                        aria-hidden="true"
+                    />
+                </a>
+
+                <a
+                        class="footer-contact-link"
+                        href="#consultation-hours"
+                    >
+                        <Clock size={17} aria-hidden="true" />
+                        <span>Consultation hours</span>
+                    </a>
+
+                <a
+                    class="footer-appointment"
+                    href={clinic.contact.phoneLink}
+                >
+                    <Phone size={17} aria-hidden="true" />
+
+                    Call for Appointment
+                </a>
+
+            </div>
+
+            <!-- Navigation -->
+
+            <nav
+                class="footer-navigation"
+                aria-label="Footer navigation"
+            >
+
+                <h3 class="footer-heading">
+                    Explore Fawn
+                </h3>
+
+                <ul class="footer-links">
+
+                    {
+                        navigation.map((item) => (
+                            <li>
+                                <a href={item.href}>
+                                    {item.label}
+                                </a>
+                            </li>
+                        ))
+                    }
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+        <!-- Copyright and back to top -->
+
+        <div class="footer-bottom">
+
+            <p class="footer-copyright">
+                © {currentYear} {clinic.name}.
+                All rights reserved.
+            </p>
+
+            <div class="footer-bottom-actions">
+
+                <a
+                    href="#home"
+                    class="back-to-top"
+                    aria-label="Back to top"
+                >
+                    <span>Back to top</span>
+
+                    <ArrowUp size={17} aria-hidden="true" />
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<style>
+    /* ========================================
+       Footer foundation
+       ======================================== */
+
+    .footer {
+        --footer-bg: #073B6B;
+        --footer-text: #FFFFFF;
+        --footer-text-secondary: #D4E7F5;
+        --footer-icon: #B5D7EF;
+        --footer-border: #386287;
+
+        position: relative;
+
+        padding: 65px 0 24px;
+
+        background: var(--footer-bg);
+        color: var(--footer-text);
+    }
+
+    /* Dark theme */
+
+    :global([data-theme="dark"]) .footer {
+        --footer-bg: #0B1928;
+        --footer-text: #E5F2FF;
+        --footer-text-secondary: #BECDDD;
+        --footer-icon: #83CAFF;
+        --footer-border: #38536B;
+
+        border-top: 1px solid var(--footer-border);
+    }
+
+    /* ========================================
+       Desktop grid
+       ======================================== */
+
+    .footer-grid {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.15fr)
+            minmax(0, 0.85fr)
+            minmax(0, 1fr);
+
+        grid-template-areas:
+            "brand navigation contact";
+
+        align-items: start;
+
+        gap: clamp(30px, 5vw, 80px);
+
+        padding-bottom: 42px;
+    }
+
+    /* ========================================
+       Brand
+       ======================================== */
+
+    .footer-brand {
+        grid-area: brand;
+
+        min-width: 0;
+    }
+
+    .footer-logo {
+        display: inline-block;
+
+        width: 220px;
+        max-width: 100%;
+
+        margin-bottom: 24px;
+    }
+
+    .footer-logo img {
+        display: block;
+
+        width: 100%;
+        height: auto;
+    }
+
+    .footer-tagline {
+        margin: 0 0 12px;
+
+        color: var(--footer-text);
+
+        font-size: clamp(23px, 2.3vw, 32px);
+        font-weight: 800;
+
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+    }
+
+    .footer-description {
+        margin: 0;
+
+        color: var(--footer-text-secondary);
+
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* ========================================
+       Section headings
+       ======================================== */
+
+    .footer-heading {
+        margin: 0 0 18px;
+
+        color: var(--footer-text);
+
+        font-size: 18px;
+        font-weight: 800;
+
+        letter-spacing: -0.01em;
+    }
+
+    /* ========================================
+       Footer navigation
+       ======================================== */
+
+    .footer-navigation {
+        grid-area: navigation;
+
+        min-width: 0;
+    }
+
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+
+        gap: 2px;
+
+        margin: 0;
+        padding: 0;
+
+        list-style: none;
+    }
+
+    .footer-links a {
+        display: inline-flex;
+        align-items: center;
+
+        min-height: 34px;
+
+        color: var(--footer-text-secondary);
+
+        font-size: 15px;
+        font-weight: 600;
+
+        text-decoration: none;
+
+        transition: color 250ms ease;
+    }
+
+    .footer-links a:hover {
+        color: var(--footer-text);
+        text-decoration: underline;
+        text-underline-offset: 5px;
+    }
+
+    /* ========================================
+       Contact information
+       ======================================== */
+
+    .footer-contact {
+        grid-area: contact;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 8px;
+
+        min-width: 0;
+    }
+
+    .footer-contact .footer-heading {
+        margin-bottom: 10px;
+    }
+
+    .footer-contact-link {
+        display: inline-flex;
+        align-items: center;
+
+        gap: 11px;
+
+        min-height: 34px;
+
+        color: var(--footer-text-secondary);
+
+        font-size: 15px;
+        font-weight: 600;
+
+        text-decoration: none;
+
+        transition: color 250ms ease;
+    }
+
+    .footer-contact-link :global(svg),
+    .footer-address :global(svg) {
+        flex-shrink: 0;
+
+        color: var(--footer-icon);
+    }
+
+    .footer-contact-link:hover {
+        color: var(--footer-text);
+        text-decoration: underline;
+        text-underline-offset: 5px;
+    }
+
+    .footer-phone {
+        color: var(--footer-text);
+
+        font-size: 20px;
+        font-weight: 800;
+
+        letter-spacing: -0.015em;
+    }
+
+    .footer-address {
+        display: flex;
+        align-items: flex-start;
+
+        gap: 11px;
+
+        margin: 6px 0;
+    }
+
+    .footer-address :global(svg) {
+        margin-top: 4px;
+    }
+
+    .footer-address address {
+        color: var(--footer-text-secondary);
+
+        font-size: 15px;
+        font-style: normal;
+
+        line-height: 1.75;
+    }
+
+    /* ========================================
+       Appointment button
+       ======================================== */
+
+    .footer-appointment {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 10px;
+
+        align-self: flex-start;
+
+        min-height: 48px;
+        max-width: 100%;
+
+        margin-top: 12px;
+        padding: 12px 24px;
+
+        background: #FFFFFF;
+        color: #073B6B;
+
+        border-radius: 9999px;
+
+        font-size: 14px;
+        font-weight: 800;
+
+        text-align: center;
+        text-decoration: none;
+
+        transition:
+            background-color 250ms ease,
+            transform 250ms ease;
+    }
+
+    .footer-appointment:hover {
+        background: #E6F4FD;
+
+        transform: translateY(-2px);
+    }
+
+    /* ========================================
+       Footer bottom
+       ======================================== */
+
+    .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 20px;
+
+        padding-top: 22px;
+
+        border-top: 1px solid var(--footer-border);
+    }
+
+    .footer-copyright {
+        margin: 0;
+
+        color: var(--footer-text-secondary);
+
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .footer-bottom-actions {
+        display: flex;
+        align-items: center;
+
+        gap: 20px;
+    }
+
+    .back-to-top {
+        display: inline-flex;
+        align-items: center;
+
+        gap: 10px;
+
+        min-height: 44px;
+
+        color: var(--footer-text);
+
+        font-size: 13px;
+        font-weight: 700;
+
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .back-to-top :global(svg) {
+        transition: transform 250ms ease;
+    }
+
+    .back-to-top:hover :global(svg) {
+        transform: translateY(-3px);
+    }
+
+    /* ========================================
+       Keyboard accessibility
+       ======================================== */
+
+    .footer a:focus-visible {
+        outline: 2px solid #F4DE19;
+        outline-offset: 5px;
+
+        border-radius: 6px;
+    }
+
+    .footer-appointment:focus-visible {
+        border-radius: 9999px;
+    }
+
+    /* ========================================
+       Tablet
+       ======================================== */
+
+    @media (max-width: 1024px) {
+
+        .footer {
+            padding-top: 50px;
+        }
+
+        .footer-grid {
+            grid-template-columns:
+                minmax(0, 1fr)
+                minmax(0, 0.8fr)
+                minmax(0, 1.2fr);
+
+            gap: 26px;
+        }
+
+        .footer-logo {
+            width: 190px;
+        }
+
+        .footer-heading {
+            font-size: 17px;
+        }
+
+        .footer-phone {
+            font-size: 18px;
+        }
+
+        .footer-appointment {
+            padding: 12px 18px;
+        }
+    }
+
+    /* ========================================
+       Mobile
+       ======================================== */
+
+    @media (max-width: 650px) {
+
+        .footer {
+            padding: 40px 0
+                calc(85px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .footer .container {
+            padding-right: 10px;
+        }
+
+        .footer-grid {
+            grid-template-columns: minmax(0, 1fr);
+
+            grid-template-areas:
+                "brand"
+                "contact"
+                "navigation";
+
+            gap: 28px;
+
+            padding-bottom: 24px;
+        }
+
+        .footer-logo {
+            width: 180px;
+
+            margin-bottom: 18px;
+        }
+
+        .footer-tagline {
+            font-size: 25px;
+        }
+
+        .footer-tagline br {
+            display: none;
+        }
+
+        .footer-brand,
+        .footer-contact {
+            padding-bottom: 24px;
+
+            border-bottom: 1px solid var(--footer-border);
+        }
+
+        .footer-heading {
+            margin-bottom: 14px;
+        }
+
+        .footer-contact-link {
+            min-height: 44px;
+        }
+
+        .footer-phone {
+            font-size: 21px;
+        }
+
+        .footer-links {
+            display: grid;
+
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            column-gap: 16px;
+            row-gap: 2px;
+        }
+
+        .footer-links a {
+            min-height: 44px;
+
+            font-size: 14px;
+        }
+
+        /* Existing fixed appointment bar handles mobile booking */
+
+        .footer-appointment {
+            display: none;
+        }
+
+        .footer-bottom {
+            align-items: flex-start;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+        }
+
+        .back-to-top {
+            justify-content: center;
+
+            width: 44px;
+            height: 44px;
+
+            border: 1px solid var(--footer-border);
+            border-radius: 50%;
+        }
+
+        .back-to-top span {
+            display: none;
+        }
+    }
+
+    /* ========================================
+       Reduced motion
+       ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .footer a,
+        .back-to-top :global(svg) {
+            transition: none;
+        }
+
+        .footer-appointment:hover,
+        .back-to-top:hover :global(svg) {
+            transform: none;
+        }
+    }
+</style>

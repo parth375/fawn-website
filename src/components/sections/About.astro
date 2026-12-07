@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+
+import clinicPhoto from '../../assets/clinic/fawn-about-v6.webp';
+
+import { clinic } from '../../data/clinic';
+import { doctor } from '../../data/doctor';
+---
+
+<section id="about" class="section about">
+
+    <div class="container">
+
+        <div class="split">
+
+            <Image
+                src={clinicPhoto}
+                alt="Fawn clinic waiting area with toys and chairs"
+                class="photo reveal"
+                widths={[480, 768, 1280]}
+                sizes="(max-width: 650px) 90vw, 45vw"
+                format="webp"
+                quality={85}
+                loading="lazy"
+            />
+
+            <div class="copy reveal">
+
+                <div class="eyebrow">
+                    ABOUT FAWN
+                </div>
+
+                <h2>
+                    Little lives.<br />
+                    <span>Big care.</span>
+                </h2>
+
+                <p>
+                    {clinic.name} is a dedicated pediatric clinic
+                    in {clinic.address.city}, focused on the health,
+                    growth and well-being of children.
+                </p>
+
+                <p>
+                    Led by {doctor.name}, with over {doctor.experience.years} years
+                    of experience in Pediatrics and Neonatology, Fawn brings
+                    together medical expertise, compassionate care and
+                    personalized guidance for parents.
+                </p>
+
+                <a class="explore-link" href="#services">
+                    Explore our services →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="stats reveal">
+
+            <div>
+                <strong
+                    data-counter={doctor.experience.years}
+                    data-suffix={doctor.experience.suffix}
+                >
+                    {doctor.experience.years}{doctor.experience.suffix}
+                </strong>
+
+                <span>Years of experience</span>
+            </div>
+
+            <div>
+                <strong>7 days</strong>
+                <span>Open every week</span>
+            </div>
+
+            <div>
+                <strong>2</strong>
+                <span>Consultation languages</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    .about {
+        background: var(--bg-primary);
+        transition: background-color 350ms ease;
+    }
+
+    .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 75px;
+        align-items: center;
+    }
+
+    .photo {
+        width: 100%;
+        height: 410px;
+        object-fit: cover;
+        border-radius: 32px;
+    }
+
+    .copy h2 span {
+        color: var(--theme-blue);
+    }
+
+    .copy p {
+        margin-top: 20px;
+    }
+
+    .explore-link {
+        display: inline-block;
+        color: var(--theme-blue);
+        font-weight: 750;
+        margin-top: 23px;
+
+        transition: transform 220ms ease;
+    }
+
+    .explore-link:hover {
+        transform: translateX(4px);
+    }
+
+    /* Clinic statistics */
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+
+        margin-top: 48px;
+        border-top: 1px solid #dce9f2;
+        padding-top: 32px;
+    }
+
+    .stats div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .stats strong {
+        font-size: 33px;
+        color: var(--theme-blue);
+        line-height: 1.1;
+    }
+
+    .stats span {
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    /* Dark mode */
+
+    :global([data-theme="dark"]) .stats {
+        border-color: #38536b;
+    }
+
+    /* Tablet */
+
+    @media (max-width: 900px) {
+
+        .split {
+            gap: 25px;
+        }
+
+        .photo {
+            height: 330px;
+        }
+    }
+
+    /* Mobile */
+
+    @media (max-width: 650px) {
+
+        .about .container {
+            padding-right: 10px;
+        }
+
+        .split {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .photo {
+            height: 280px;
+        }
+
+        .stats {
+            gap: 9px;
+            margin-top: 24px;
+        }
+
+        .stats strong {
+            font-size: 27px;
+        }
+
+        .stats span {
+            font-size: 12px;
+        }
+    }
+</style>

@@ -1,23 +1,57 @@
 ---
+import {
+    House,
+    Info,
+    Stethoscope,
+    UserRound,
+    Images,
+    Phone,
+} from '@lucide/astro';
+
 import { navigation } from '../../data/navigation';
+
+const icons = {
+    home: House,
+    about: Info,
+    services: Stethoscope,
+    doctor: UserRound,
+    gallery: Images,
+    contact: Phone,
+};
 ---
 
 <nav class="dots" aria-label="Page sections">
+
     {
-        navigation.map((item, index) => (
-            <a
-                href={item.href}
-                aria-label={item.label}
-                class:list={[{ active: index === 0 }]}
-                aria-current={index === 0 ? 'location' : undefined}
-            >
-                <span>{item.label}</span>
-            </a>
-        ))
+        navigation.map((item, index) => {
+
+            const Icon =
+                icons[item.id as keyof typeof icons] ?? House;
+
+            return (
+                <a
+                    href={item.href}
+                    aria-label={item.label}
+                    class:list={[{ active: index === 0 }]}
+                    aria-current={index === 0 ? 'location' : undefined}
+                >
+                    <span class="nav-icon" aria-hidden="true">
+                        <Icon size={20} strokeWidth={1.8} />
+                    </span>
+
+                    <span class="nav-label">
+                        {item.label}
+                    </span>
+                </a>
+            );
+        })
     }
+
 </nav>
 
 <script>
+    const scrollNav = document.querySelector<HTMLElement>('.dots');
+
     const links = Array.from(
         document.querySelectorAll<HTMLAnchorElement>('.dots a')
     );
@@ -26,14 +60,31 @@ import { navigation } from '../../data/navigation';
         .map((link) =>
             document.getElementById(link.hash.slice(1))
         )
-        .filter((section): section is HTMLElement => section !== null);
+        .filter(
+            (section): section is HTMLElement => section !== null
+        );
+
+    /* ========================================
+       Configuration
+       ======================================== */
+
+    const HIDE_DELAY = 1400;
+
+    let hideTimer: number | undefined;
+    let isHovered = false;
+
+    /* ========================================
+       Active section tracking
+       ======================================== */
 
     function updateActiveSection() {
+
         if (!sections.length) return;
 
         let active = sections[0];
 
         for (const section of sections) {
+
             if (
                 section.getBoundingClientRect().top <
                 window.innerHeight * 0.48
@@ -42,7 +93,8 @@ import { navigation } from '../../data/navigation';
             }
         }
 
-        // Ensure the final section becomes active at the page bottom.
+        /* Ensure Contact becomes active at the page bottom */
+
         const pageHeight = document.documentElement.scrollHeight;
 
         if (
@@ -53,6 +105,7 @@ import { navigation } from '../../data/navigation';
         }
 
         links.forEach((link) => {
+
             const isActive = link.hash === `#${active.id}`;
 
             link.classList.toggle('active', isActive);
@@ -65,135 +118,407 @@ import { navigation } from '../../data/navigation';
         });
     }
 
-    window.addEventListener('scroll', updateActiveSection, {
+    /* ========================================
+       Navigation visibility
+       ======================================== */
+
+    function clearHideTimer() {
+
+        window.clearTimeout(hideTimer);
+
+        hideTimer = undefined;
+    }
+
+    function hasKeyboardFocus() {
+
+        return Boolean(
+            scrollNav?.querySelector('a:focus-visible')
+        );
+    }
+
+    function scheduleHide() {
+
+        clearHideTimer();
+
+        if (isHovered || hasKeyboardFocus()) return;
+
+        hideTimer = window.setTimeout(() => {
+
+            if (!isHovered && !hasKeyboardFocus()) {
+
+                scrollNav?.classList.remove('is-visible');
+            }
+
+            hideTimer = undefined;
+
+        }, HIDE_DELAY);
+    }
+
+    function showNavigation() {
+
+        scrollNav?.classList.add('is-visible');
+
+        scheduleHide();
+    }
+
+    /* ========================================
+       Scroll events
+       ======================================== */
+
+    window.addEventListener('scroll', () => {
+
+        updateActiveSection();
+
+        showNavigation();
+
+    }, {
         passive: true,
     });
 
     window.addEventListener('resize', updateActiveSection);
 
+    /* ========================================
+       Mouse interaction
+       ======================================== */
+
+    scrollNav?.addEventListener('pointerenter', (event) => {
+
+        if (event.pointerType === 'mouse') {
+
+            isHovered = true;
+
+            clearHideTimer();
+
+            scrollNav.classList.add('is-visible');
+        }
+    });
+
+    scrollNav?.addEventListener('pointerleave', () => {
+
+        isHovered = false;
+
+        scheduleHide();
+    });
+
+    /* ========================================
+       Keyboard accessibility
+       ======================================== */
+
+    scrollNav?.addEventListener('focusin', () => {
+
+        if (hasKeyboardFocus()) {
+
+            scrollNav.classList.add('is-visible');
+
+            clearHideTimer();
+        }
+    });
+
+    scrollNav?.addEventListener('focusout', () => {
+
+        window.requestAnimationFrame(scheduleHide);
+    });
+
+    /* ========================================
+       Initialization
+       ======================================== */
+
     updateActiveSection();
+
+    scrollNav?.classList.add('auto-hide');
+
 </script>
 
 <style>
+    /* ========================================
+       Desktop — Floating icon navigation
+       ======================================== */
+
     .dots {
         position: fixed;
-        right: 18px;
+
+        right: 10px;
         top: 50%;
+
         transform: translateY(-50%);
         z-index: 25;
 
         display: flex;
         flex-direction: column;
-        align-items: flex-end;
-        gap: 15px;
+        align-items: center;
+
+        gap: 5px;
+        padding: 5px;
+
+        background: var(--bg-card);
+
+        border: 1px solid var(--border-color);
+        border-radius: 9999px;
+
+        box-shadow: var(--shadow-sm);
+
+        transition:
+            background-color 350ms ease,
+            border-color 350ms ease,
+            box-shadow 350ms ease;
     }
+
+    /* Navigation links */
 
     .dots a {
         position: relative;
+
         display: flex;
         align-items: center;
         justify-content: center;
 
-        width: 30px;
-        height: 28px;
-    }
-
-    .dots a::after {
-        content: '';
-        width: 8px;
-        height: 8px;
+        width: 42px;
+        height: 44px;
 
         border-radius: 50%;
-        background: #A9C1D2;
+
+        color: var(--text-muted);
+        text-decoration: none;
 
         transition:
-            width 250ms,
-            height 250ms,
-            background-color 300ms,
-            box-shadow 300ms;
+            background-color 250ms ease,
+            color 250ms ease;
     }
 
-    .dots a.active::after {
-        width: 12px;
-        height: 12px;
+    /* Navigation icons */
 
+    .nav-icon {
+        display: grid;
+        place-items: center;
+    }
+
+    /* Hover state */
+
+    .dots a:hover {
+        background: var(--bg-secondary);
+        color: var(--theme-blue);
+    }
+
+    /* Active section */
+
+    .dots a.active {
         background: var(--theme-blue);
-        box-shadow: 0 0 0 4px #DCEFFC;
+        color: var(--bg-primary);
     }
 
-    .dots span {
+    /* Keyboard accessibility */
+
+    .dots a:focus-visible {
+        outline: 2px solid var(--theme-blue);
+        outline-offset: 2px;
+    }
+
+    /* Section labels */
+
+    .nav-label {
         position: absolute;
-        right: 35px;
+
+        right: calc(100% + 15px);
 
         white-space: nowrap;
+
+        padding: 8px 15px;
+
         background: var(--bg-card);
         color: var(--text-primary);
 
-        border-radius: 20px;
-        padding: 3px 11px;
+        border: 1px solid var(--border-color);
+        border-radius: 9999px;
 
-        font-size: 11px;
-        font-weight: 700;
+        box-shadow: var(--shadow-sm);
+
+        font-size: 12px;
+        font-weight: 800;
 
         opacity: 0;
         pointer-events: none;
 
-        box-shadow: 0 2px 14px #0B375119;
-        transform: translateX(4px);
+        transform: translateX(6px);
 
         transition:
-            opacity 200ms,
-            transform 250ms,
-            background-color 350ms,
-            color 350ms;
+            opacity 200ms ease,
+            transform 250ms ease,
+            background-color 350ms ease,
+            color 350ms ease;
     }
 
-    .dots a.active span,
-    .dots a:hover span,
-    .dots a:focus-visible span {
+    .dots a:hover .nav-label,
+    .dots a:focus-visible .nav-label {
         opacity: 1;
-        transform: none;
+        transform: translateX(0);
     }
 
-    /* Dark mode */
+    /* Hide compact indicators on desktop */
 
-    :global([data-theme="dark"]) .dots a.active::after {
-        box-shadow: 0 0 0 4px #28465E;
+    .dots a::after {
+        content: '';
+        display: none;
     }
 
-    /* Tablet */
+    /* ========================================
+       Auto-hide navigation
+       ======================================== */
 
-    @media (max-width: 900px) {
+    .dots.auto-hide {
+        opacity: 0;
+
+        pointer-events: none;
+
+        transform: translate(8px, -50%);
+
+        transition:
+            opacity 350ms ease,
+            transform 350ms cubic-bezier(
+                0.22, 1, 0.36, 1
+            ),
+            background-color 350ms ease,
+            border-color 350ms ease,
+            box-shadow 350ms ease;
+    }
+
+    /* Visible during scrolling or keyboard interaction */
+
+    .dots.auto-hide.is-visible,
+    .dots.auto-hide:focus-within:has(a:focus-visible) {
+        opacity: 1;
+
+        pointer-events: auto;
+
+        transform: translate(0, -50%);
+    }
+
+    /* ========================================
+       Tablet — Compact navigation
+       ======================================== */
+
+    @media (max-width: 1100px) {
+
         .dots {
             right: 4px;
-        }
 
-        .dots span {
-            display: none;
-        }
-    }
+            gap: 0;
+            padding: 0;
 
-    /* Mobile — navigation remains visible */
+            background: transparent;
 
-    @media (max-width: 650px) {
-        .dots {
-            right: 0;
-            gap: 8px;
+            border: none;
+            border-radius: 0;
+
+            box-shadow: none;
         }
 
         .dots a {
-            width: 24px;
-            height: 30px;
+            width: 28px;
+            height: 44px;
+
+            background: transparent;
+        }
+
+        .dots a:hover,
+        .dots a.active {
+            background: transparent;
+        }
+
+        .nav-icon,
+        .nav-label {
+            display: none;
         }
 
         .dots a::after {
-            width: 7px;
-            height: 7px;
+            display: block;
+
+            width: 10px;
+            height: 4px;
+
+            border-radius: 9999px;
+
+            background: var(--text-muted);
+
+            opacity: 0.65;
+
+            transition:
+                width 250ms ease,
+                height 250ms ease,
+                background-color 300ms ease,
+                opacity 250ms ease;
         }
 
         .dots a.active::after {
-            width: 10px;
-            height: 10px;
+            width: 20px;
+            height: 5px;
+
+            background: var(--theme-blue);
+
+            opacity: 1;
+        }
+
+        .dots a:hover::after {
+            opacity: 1;
+        }
+    }
+
+    /* ========================================
+       Mobile — Minimal expanding indicators
+       ======================================== */
+
+    @media (max-width: 650px) {
+
+        .dots {
+            right: 0;
+        }
+
+        .dots a {
+            width: 26px;
+            height: 44px;
+        }
+
+        .dots a::after {
+            width: 8px;
+            height: 3px;
+        }
+
+        .dots a.active::after {
+            width: 18px;
+            height: 4px;
+        }
+    }
+
+    /* ========================================
+       Short screens and landscape orientation
+       ======================================== */
+
+    @media (max-height: 420px) {
+
+        .dots {
+            gap: 0;
+        }
+
+        .dots a {
+            height: 32px;
+        }
+    }
+
+    /* ========================================
+       Reduced-motion accessibility
+       ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .dots,
+        .dots.auto-hide,
+        .dots a,
+        .dots a::after,
+        .nav-label {
+            transition: none;
+        }
+
+        .dots.auto-hide {
+            transform: translateY(-50%);
         }
     }
 </style>
