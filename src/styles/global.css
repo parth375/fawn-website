@@ -141,6 +141,9 @@ img {
     .section {
         padding-block: 65px;
     }
+    .section .container {
+        padding-right: 15px;
+    }
 }
 
 /* Reduced motion */

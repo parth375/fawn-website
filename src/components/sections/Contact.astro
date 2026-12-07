@@ -1,0 +1,578 @@
+---
+import {
+    PhoneCall,
+    MapPin,
+    Navigation,
+    Clock,
+    ArrowUpRight,
+} from '@lucide/astro';
+
+import { clinic } from '../../data/clinic';
+---
+
+<section id="contact" class="section contact">
+
+    <div class="container">
+
+        <!-- Section heading -->
+
+        <div class="sectionhead reveal">
+
+            <div class="eyebrow">
+                CONTACT & APPOINTMENTS
+            </div>
+
+            <h2>Better care, closer to home.</h2>
+
+            <p>
+                Plan your child's next visit to Fawn.
+            </p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <!-- Location card -->
+
+            <div class="location-card contact-card reveal">
+
+                <div class="map-wrapper">
+
+                    <iframe
+                        src={clinic.maps.embedUrl}
+                        title={`${clinic.name} location on Google Maps`}
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                    ></iframe>
+
+                </div>
+
+                <div class="location-content">
+
+                    <div class="card-heading">
+
+                        <div class="contact-icon">
+                            <MapPin size={24} aria-hidden="true" />
+                        </div>
+
+                        <h3>Visit our clinic</h3>
+
+                    </div>
+
+                    <address>
+                        {clinic.address.street}<br />
+                        {clinic.address.locality}<br />
+                        {clinic.address.landmark}, {clinic.address.area}<br />
+                        {clinic.address.city}, {clinic.address.state}
+                    </address>
+
+                    <a
+                        class="directions-button"
+                        href={clinic.maps.directionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <Navigation size={18} aria-hidden="true" />
+
+                        Get Directions
+
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Appointment card -->
+
+            <div class="appointment-card contact-card reveal">
+
+                <div class="appointment-icon">
+                    <PhoneCall size={26} aria-hidden="true" />
+                </div>
+
+                <h3>Book an appointment</h3>
+
+                <p>
+                    Speak directly with our clinic to schedule
+                    your child's consultation.
+                </p>
+
+                <a
+                    class="appointment-number"
+                    href={clinic.contact.phoneLink}
+                >
+                    {clinic.contact.phone}
+                </a>
+
+                <a
+                    class="call-button"
+                    href={clinic.contact.phoneLink}
+                >
+                    <PhoneCall size={19} aria-hidden="true" />
+
+                    Call to Book
+                </a>
+
+            </div>
+
+            <!-- Consultation hours -->
+
+            <div class="timings-card contact-card reveal">
+
+                <div class="card-heading">
+
+                    <div class="contact-icon">
+                        <Clock size={24} aria-hidden="true" />
+                    </div>
+
+                    <h3>Consultation hours</h3>
+
+                </div>
+
+                <div class="timings-list">
+
+                    {
+                        clinic.timings.map((timing) => (
+                            <div class="timing-group">
+
+                                <div class="timing-days">
+                                    {timing.days}
+                                </div>
+
+                                <div class="timing-sessions">
+
+                                    {
+                                        timing.sessions.map((session) => (
+                                            <span>
+                                                {session.start} – {session.end}
+                                            </span>
+                                        ))
+                                    }
+
+                                </div>
+
+                            </div>
+                        ))
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    /* Section */
+
+    .contact {
+        background: transparent;
+    }
+
+    /* Bento grid */
+
+    .contact-grid {
+        display: grid;
+
+        grid-template-columns: 1.3fr 1fr;
+
+        grid-template-areas:
+            "location appointment"
+            "location timings";
+
+        gap: 24px;
+
+        align-items: stretch;
+    }
+
+    /* Shared card styling */
+
+    .contact-card {
+        min-width: 0;
+
+        border-radius: 24px;
+        overflow: hidden;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+
+        gap: 14px;
+    }
+
+    .card-heading h3 {
+        margin: 0;
+    }
+
+    .contact-icon {
+        display: grid;
+        place-items: center;
+
+        flex-shrink: 0;
+
+        width: 48px;
+        height: 48px;
+
+        border-radius: 14px;
+
+        background: var(--bg-primary);
+        color: var(--theme-blue, var(--color-primary));
+    }
+
+    /* Location card */
+
+    .location-card {
+        grid-area: location;
+
+        display: flex;
+        flex-direction: column;
+
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+    }
+
+    /* Google Maps */
+
+    .map-wrapper {
+        position: relative;
+
+        flex: 1;
+
+        min-height: 350px;
+
+        overflow: hidden;
+
+        background: var(--bg-secondary);
+    }
+
+    .map-wrapper iframe {
+        position: absolute;
+
+        inset: 0;
+
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        border: 0;
+    }
+
+    /* Address */
+
+    .location-content {
+        display: flex;
+        flex-direction: column;
+
+        gap: 20px;
+
+        padding: 30px;
+    }
+
+    .location-content address {
+        font-style: normal;
+
+        font-size: 16px;
+        line-height: 1.8;
+
+        color: var(--text-secondary);
+    }
+
+    /* Directions button */
+
+    .directions-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 10px;
+
+        width: 100%;
+        min-height: 48px;
+
+        padding: 12px 20px;
+
+        border: 1px solid var(--theme-blue, var(--color-primary));
+        border-radius: 9999px;
+
+        color: var(--theme-blue, var(--color-primary));
+
+        font-size: 15px;
+        font-weight: 800;
+
+        text-decoration: none;
+
+        transition:
+            background-color 250ms ease,
+            transform 250ms ease;
+    }
+
+    .directions-button:hover {
+        background: var(--bg-primary);
+        transform: translateY(-2px);
+    }
+
+    /* Appointment card */
+
+    .appointment-card {
+        grid-area: appointment;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 16px;
+
+        padding: 32px;
+
+        background: #073B6B;
+        color: #FFFFFF;
+    }
+
+    .appointment-icon {
+        display: grid;
+        place-items: center;
+
+        width: 52px;
+        height: 52px;
+
+        border-radius: 16px;
+
+        background: rgba(255, 255, 255, 0.12);
+        color: #FFFFFF;
+    }
+
+    .appointment-card h3 {
+        margin: 0;
+
+        color: #FFFFFF;
+
+        font-size: clamp(23px, 2.2vw, 30px);
+    }
+
+    .appointment-card p {
+        margin: 0;
+
+        color: #D1E5F5;
+
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    .appointment-number {
+        display: block;
+
+        color: #FFFFFF;
+
+        font-size: clamp(23px, 2.5vw, 32px);
+        font-weight: 800;
+
+        text-decoration: none;
+
+        letter-spacing: -0.025em;
+    }
+
+    .appointment-number:hover {
+        text-decoration: underline;
+    }
+
+    /* Primary booking button */
+
+    .call-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 10px;
+
+        width: 100%;
+        min-height: 48px;
+
+        margin-top: auto;
+        padding: 14px 22px;
+
+        border-radius: 9999px;
+
+        background: #FFFFFF;
+        color: #073B6B;
+
+        font-size: 16px;
+        font-weight: 800;
+
+        text-decoration: none;
+
+        transition:
+            background-color 250ms ease,
+            transform 250ms ease;
+    }
+
+    .call-button:hover {
+        background: #E6F4FD;
+        transform: translateY(-2px);
+    }
+
+    /* Consultation hours card */
+
+    .timings-card {
+        grid-area: timings;
+
+        padding: 30px;
+
+        background: var(--bg-secondary);
+
+        border: 1px solid var(--border-color);
+    }
+
+    .timings-list {
+        display: flex;
+        flex-direction: column;
+
+        margin-top: 24px;
+    }
+
+    .timing-group {
+        display: flex;
+        flex-direction: column;
+
+        gap: 8px;
+
+        padding: 18px 0;
+    }
+
+    .timing-group:first-child {
+        padding-top: 0;
+    }
+
+    .timing-group:last-child {
+        padding-bottom: 0;
+    }
+
+    .timing-group + .timing-group {
+        border-top: 1px solid var(--border-color);
+    }
+
+    .timing-days {
+        font-size: 13px;
+        font-weight: 800;
+
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+
+        color: var(--text-primary);
+    }
+
+    .timing-sessions {
+        display: flex;
+        flex-direction: column;
+
+        gap: 4px;
+
+        color: var(--text-secondary);
+
+        font-size: 17px;
+    }
+
+    /* Staggered reveal */
+
+    .appointment-card {
+        --reveal-delay: 100ms;
+    }
+
+    .timings-card {
+        --reveal-delay: 180ms;
+    }
+
+    /* Tablet */
+
+    @media (max-width: 1024px) {
+
+        .contact-grid {
+            grid-template-columns: 1.1fr 1fr;
+
+            gap: 18px;
+        }
+
+        .appointment-card,
+        .timings-card,
+        .location-content {
+            padding: 24px;
+        }
+
+        .map-wrapper {
+            min-height: 300px;
+        }
+    }
+
+    /* Mobile — appointment-first */
+
+    @media (max-width: 650px) {
+
+        .contact-grid {
+            grid-template-columns: minmax(0, 1fr);
+
+            grid-template-areas:
+                "appointment"
+                "timings"
+                "location";
+
+            gap: 18px;
+        }
+
+        .contact-card {
+            border-radius: 20px;
+        }
+
+        .appointment-card,
+        .timings-card,
+        .location-content {
+            padding: 24px;
+        }
+
+        .map-wrapper {
+            min-height: 280px;
+        }
+
+        .appointment-number {
+            font-size: 27px;
+        }
+
+        .timing-sessions {
+            font-size: 16px;
+        }
+    }
+
+    /* Small mobile */
+
+    @media (max-width: 360px) {
+
+        .appointment-card,
+        .timings-card,
+        .location-content {
+            padding: 20px;
+        }
+
+        .appointment-number {
+            font-size: 24px;
+        }
+    }
+
+    /* Reduced-motion accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .directions-button,
+        .call-button {
+            transition: none;
+        }
+
+        .directions-button:hover,
+        .call-button:hover {
+            transform: none;
+        }
+    }
+</style>

@@ -17,6 +17,12 @@ export const clinic = {
         country: "India",
     },
 
+    maps: {
+        directionsUrl: "https://maps.app.goo.gl/XiS34mi63mJ2myK1A",
+
+        embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.003298582838!2d77.47363770000001!3d28.6596199!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf30037014965%3A0x655a91fa6476d00f!2sFawn%20newborn%20and%20child%20clinic!5e0!3m2!1sen!2sin!4v1796675794726!5m2!1sen!2sin",
+    },
+
     timings: [
         {
             days: "Monday – Saturday",
