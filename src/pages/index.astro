@@ -1,8 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
 import Header from '../components/common/Header.astro';
 import ScrollNavigation from '../components/common/ScrollNavigation.astro';
 import MobileAppointmentBar from '../components/common/MobileAppointmentBar.astro';
+
+import Hero from '../components/sections/Hero.astro';
 ---
 
 <Layout>
@@ -10,8 +13,8 @@ import MobileAppointmentBar from '../components/common/MobileAppointmentBar.astr
 
     <ScrollNavigation />
 
-    <main id="home">
-        <!-- Website sections will be added here -->
+    <main>
+        <Hero />
     </main>
 
     <MobileAppointmentBar />
