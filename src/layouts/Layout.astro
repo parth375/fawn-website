@@ -10,7 +10,7 @@ interface Props {
     title?: string;
     description?: string;
 }
-
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const {
     title = "Dr. Rahul Chauhan - Pediatrician in Ghaziabad | Fawn Clinic",
     description = "Fawn Newborn and Child Clinic in Pandav Nagar, Ghaziabad. Consult Dr. Rahul Chauhan (MBBS, DCH), an experienced child doctor with 21+ years of experience in Pediatrics and Neonatology. Newborn care, vaccinations, child health and development."
@@ -67,6 +67,7 @@ const {
                 document.documentElement.dataset.theme = "light";
             }
         </script>
+        <link rel="canonical" href={canonicalURL.href} />
     </head>
 
     <body>
