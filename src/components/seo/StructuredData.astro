@@ -1,0 +1,129 @@
+
+---
+import { doctor } from "../../data/doctor";
+import { clinic } from "../../data/clinic";
+
+const siteUrl = Astro.site!.href;
+
+const websiteId = `${siteUrl}#website`;
+const doctorId = `${siteUrl}#doctor`;
+const clinicId = `${siteUrl}#clinic`;
+
+const weekdays = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+];
+
+// Convert consultation timings to 24-hour format
+function to24Hour(time: string): string {
+    const [clock, period] = time.split(" ");
+    const [hours, minutes] = clock.split(":").map(Number);
+
+    const hour = (hours % 12) + (period === "PM" ? 12 : 0);
+
+    return `${String(hour).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+}
+
+const openingHours = clinic.timings.flatMap((timing) => {
+    const days =
+        timing.days === "Monday – Saturday"
+            ? weekdays
+            : [timing.days];
+
+    return timing.sessions.map((session) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: days.map(
+            (day) => `https://schema.org/${day}`
+        ),
+        opens: to24Hour(session.start),
+        closes: to24Hour(session.end),
+    }));
+});
+
+const structuredData = {
+    "@context": "https://schema.org",
+
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": websiteId,
+            url: siteUrl,
+            name: clinic.name,
+            alternateName: "Fawn Clinic",
+            inLanguage: "en-IN",
+
+            about: [
+                { "@id": doctorId },
+                { "@id": clinicId },
+            ],
+        },
+
+        {
+            "@type": "Person",
+            "@id": doctorId,
+            name: doctor.name,
+            jobTitle: doctor.designation,
+            url: siteUrl,
+
+            description:
+                `${doctor.name} is a ${doctor.designation} in ` +
+                `${clinic.address.city} with ` +
+                `${doctor.experience.years}${doctor.experience.suffix} ` +
+                `years of experience in ${doctor.specialties.join(" and ")}.`,
+
+            hasCredential: doctor.qualifications.map(
+                (qualification) => ({
+                    "@type": "EducationalOccupationalCredential",
+                    name: qualification,
+                })
+            ),
+
+            knowsAbout: doctor.specialties,
+
+            workLocation: {
+                "@id": clinicId,
+            },
+        },
+
+        {
+            "@type": "MedicalClinic",
+            "@id": clinicId,
+            name: clinic.name,
+            alternateName: "Fawn Clinic",
+            url: siteUrl,
+            telephone: clinic.contact.phone,
+
+            medicalSpecialty: "https://schema.org/Pediatric",
+
+            address: {
+                "@type": "PostalAddress",
+
+                streetAddress: [
+                    clinic.address.street,
+                    clinic.address.locality,
+                    clinic.address.landmark,
+                    clinic.address.area,
+                ].join(", "),
+
+                addressLocality: clinic.address.city,
+                addressRegion: clinic.address.state,
+                addressCountry: "IN",
+            },
+
+            hasMap: clinic.maps.directionsUrl,
+
+            openingHoursSpecification: openingHours,
+        },
+    ],
+};
+---
+
+<script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+/>
