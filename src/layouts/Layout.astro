@@ -1,6 +1,6 @@
 ---
 import '@fontsource-variable/nunito';
-
+import StructuredData from "../components/seo/StructuredData.astro";
 import '../styles/variables.css';
 import '../styles/themes.css';
 import '../styles/global.css';
@@ -69,6 +69,7 @@ const {
             }
         </script>
         <link rel="canonical" href={canonicalURL.href} />
+        <StructuredData />
     </head>
 
     <body>
