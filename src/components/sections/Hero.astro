@@ -22,19 +22,23 @@ import mascot from '../../assets/logo/fawn-hero-mascot.png';
         <!-- Hero content -->
         <div class="hero-content">
 
-            <div class="eyebrow">
-                NEWBORN &amp; CHILD CARE · GHAZIABAD
+           <div class="eyebrow">
+                {clinic.name.toUpperCase()}
             </div>
 
             <h1>
-                Gentle, Expert Care for Your Little One
+                {doctor.name}{' '}
+                <span class="hero-specialty">
+                    {doctor.designation} in {clinic.address.city}
+                </span>
             </h1>
 
             <p>
-                Comprehensive and compassionate pediatric care
-                for newborns, infants, and growing children.
+                <strong>Gentle, Expert Care for Your Little One</strong>
+                {doctor.experience.years}{doctor.experience.suffix} years
+                of experience in pediatrics and neonatology,
+                caring for newborns, infants and growing children.
             </p>
-
             <!-- Service shortcuts -->
             <div class="mini">
 
@@ -181,8 +185,23 @@ import mascot from '../../assets/logo/fawn-hero-mascot.png';
         font-size: clamp(42px, 4.6vw, 72px);
         letter-spacing: -0.045em;
     }
+    .hero-specialty {
+        display: block;
+        margin-top: 8px;
+        font-size: clamp(22px, 2.5vw, 36px);
+        font-weight: 750;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+        color: var(--theme-blue);
+    }
 
-    .hero p {
+    .hero-content p strong {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 750;
+        color: var(--text-primary);
+    }
+        .hero p {
         max-width: 590px;
         font-size: 20px;
         margin-top: 23px;
@@ -512,7 +531,9 @@ import mascot from '../../assets/logo/fawn-hero-mascot.png';
 
     /* Tablet — 651px to 1024px */
 
-@media (min-width: 651px) and (max-width: 1024px) {
+@media (min-width: 651px) and (max-width: 1024px),
+       (min-width: 1025px) and (max-width: 1200px)
+       and (orientation: portrait) {
 
     .hero {
         min-height: 0;
@@ -602,7 +623,7 @@ import mascot from '../../assets/logo/fawn-hero-mascot.png';
         }
 
         .namecard {
-            top: 30%;
+            top: 43%;
             right: 0;
             max-width: 49%;
             padding: 11px 12px;
@@ -633,8 +654,7 @@ import mascot from '../../assets/logo/fawn-hero-mascot.png';
         }
 
         .actions {
-            margin-top: 23px;
-            gap: 8px;
+            display: none;
         }
 
         .btn {
