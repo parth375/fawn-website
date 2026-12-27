@@ -27,7 +27,27 @@ export const doctor = {
         years: 21,
         suffix: "+",
     },
+    memberships: [
+        {
+            name: "Indian Medical Association",
+            abbreviation: "IMA",
+        },
+        {
+            name: "Indian Academy of Pediatrics",
+            abbreviation: "IAP",
+        },
+        {
+            name: "Society for Trauma & Emergency Pediatrics",
+            abbreviation: "STEP",
+        },
+    ],
 
+    journalMemberships: [
+        {
+            name: "Indian Journal of Pediatrics",
+            abbreviation: "IJP",
+        },
+    ],
     previousHospitals: [
         {
             name: "Manipal Hospital",

@@ -93,6 +93,13 @@ const structuredData = {
                     value: registration.number,
                 })
             ),
+            memberOf: doctor.memberships.map(
+                (membership) => ({
+                    "@type": "Organization",
+                    name: membership.name,
+                    alternateName: membership.abbreviation,
+                })
+            ),
             knowsAbout: doctor.specialties,
 
             workLocation: {

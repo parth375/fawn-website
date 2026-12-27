@@ -3,11 +3,26 @@ import { Image } from 'astro:assets';
 
 import doctorPhoto from '../../assets/doctor/dr-rahul-chauhan.png';
 import { doctor } from '../../data/doctor';
+import { clinic } from '../../data/clinic';
+
+const hospitals = doctor.previousHospitals;
+
+const hospitalPreview = hospitals
+    .slice(0, 2)
+    .map(({ name }) => name)
+    .join(', ');
+
+const membershipPreview = doctor.memberships
+    .map(({ abbreviation }) => abbreviation)
+    .join(' · ');
 ---
 
-<section id="doctor" class="section doctor-section">
-
-    <div class="container split">
+<section
+    id="doctor"
+    class="section doctor-section"
+    aria-labelledby="doctor-name"
+>
+    <div class="container profile">
 
         <!-- Doctor photograph -->
 
@@ -15,10 +30,10 @@ import { doctor } from '../../data/doctor';
 
             <Image
                 src={doctorPhoto}
-                alt={`${doctor.name}, pediatrician and newborn care specialist`}
+                alt={doctor.name}
                 class="portrait"
                 widths={[480, 768, 1080]}
-                sizes="(max-width: 650px) 90vw, 45vw"
+                sizes="(max-width: 650px) 90vw, (max-width: 960px) 30vw, (max-width: 1380px) 40vw, 500px"
                 format="webp"
                 quality={90}
                 loading="lazy"
@@ -26,78 +41,194 @@ import { doctor } from '../../data/doctor';
 
         </div>
 
-        <!-- Doctor information -->
+        <!-- Doctor identity -->
 
-        <div class="copy reveal">
+            <div class="identity reveal">
 
-            <div class="eyebrow">
-                MEET YOUR PEDIATRICIAN
+                <div class="eyebrow">
+                    MEET YOUR PEDIATRICIAN
+                </div>
+
+                <h2 id="doctor-name">
+                    {doctor.name}
+                </h2>
+
+                <div class="role">
+                    {`${doctor.designation} & Child Specialist in ${clinic.address.city}`}
+                </div>
+
+                <div class="degrees">
+                    <strong>{doctor.qualifications.join(', ')}</strong>{' '}
+                    (Diploma in Child Health)
+                </div>
+
             </div>
 
-            <h2>{doctor.name}</h2>
+            <!-- Doctor biography -->
 
-            <div class="credentials">
-                {doctor.qualifications.join(', ')}
+            <div class="copy reveal">
+
+                <div class="experience">
+                    {`${doctor.experience.years}${doctor.experience.suffix} years of experience in pediatrics and neonatology`}
+                </div>
+
+                <p>
+                    {`${doctor.name} cares for newborns, infants, children and teenagers at ${clinic.name} in ${clinic.address.area}, ${clinic.address.city}.`}
+                </p>
+
+                <p>
+                    From your baby's first check-up to vaccinations and
+                    childhood illnesses, Dr. Chauhan helps you understand
+                    your child's health at every stage. He provides guidance
+                    on feeding, nutrition, sleep, growth and developmental
+                    milestones, helping parents make informed decisions
+                    about their child's care.
+                </p>
+
+                <!-- Appointment action -->
+
+                <div class="actions">
+
+                    <a
+                        class="appointment"
+                        href={clinic.contact.phoneLink}
+                        aria-label={`Book an appointment by calling ${clinic.brandName} at ${clinic.contact.phone}`}
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M5 3h3l2 5-2 2a15 15 0 0 0 6 6l2-2 5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"
+                            />
+                        </svg>
+
+                        Book an Appointment
+
+                    </a>
+
+                    <span>
+                        Call the clinic directly ·{' '}
+                        <a href="#consultation-hours">
+                            Open 7 days a week
+                        </a>
+                    </span>
+
+                </div>
+
             </div>
 
-            <strong class="experience">
-                {doctor.specialties.join(' & ')} · {doctor.experience.years}{doctor.experience.suffix} years of experience
-            </strong>
+        <!-- Medical registrations -->
 
-            <!-- Medical registrations -->
+        <div class="registrations reveal">
 
-            <div class="registrations">
+            <h3>
+
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <rect
+                        x="4"
+                        y="3"
+                        width="16"
+                        height="18"
+                        rx="3"
+                    />
+
+                    <path d="M8 8h8m-8 4h8m-8 4h4" />
+                </svg>
+
+                Medical registrations
+
+            </h3>
+
+            <dl>
                 {
-                    doctor.registrations.map((registration) => (
-                        <div class="registration">
-                            <span>{registration.council}</span>
-                            <strong>Reg. No. {registration.number}</strong>
+                    doctor.registrations.map(({ council, number }) => (
+                        <div>
+                            <dt>{council}</dt>
+                            <dd>{number}</dd>
                         </div>
                     ))
                 }
-            </div>
-            <p>
-                Dr. Rahul Chauhan provides care for newborns,
-                infants, children and adolescents. His approach
-                combines childhood illness management,
-                preventive healthcare, developmental assessments
-                and guidance for parents.
-            </p>
+            </dl>
 
-            <p>
-                He emphasizes open communication and informed
-                decisions, working with other specialists
-                when coordinated care is needed.
-            </p>
+        </div>
+
+        <!-- Professional background -->
+
+        <div class="background reveal">
 
             <!-- Previous hospital experience -->
 
-            <h3 class="hospital-heading">
-                Previous hospital experience
-            </h3>
+            <details>
 
-            <ul class="hospitals">
+                <summary>
+
+                    Previous hospital experience
+
+                    <span>
+                        {hospitalPreview}
+                        {hospitals.length > 2 ? ' and others' : ''}
+                    </span>
+
+                </summary>
+
+                <ul>
+                    {
+                        hospitals.map((hospital) => (
+                            <li>
+                                {hospital.name}
+                                {'location' in hospital
+                                    ? `, ${hospital.location}`
+                                    : ''}
+                            </li>
+                        ))
+                    }
+                </ul>
+
+            </details>
+
+            <!-- Professional memberships -->
+
+            <details>
+
+                <summary>
+
+                    Professional memberships
+
+                    <span>
+                        {membershipPreview}
+                    </span>
+
+                </summary>
+
+                <ul>
+                    {
+                        doctor.memberships.map(
+                            ({ name, abbreviation }) => (
+                                <li>
+                                    {name} ({abbreviation})
+                                </li>
+                            )
+                        )
+                    }
+                </ul>
+
                 {
-                    doctor.previousHospitals.map((hospital) => (
-                        <li>
-                            {hospital.name}
-                            {'location' in hospital
-                                ? `, ${hospital.location}`
-                                : ''}
-                        </li>
-                    ))
+                    doctor.journalMemberships.map(
+                        ({ name, abbreviation }) => (
+                            <p class="journal">
+                                <strong>Journal membership</strong>
+                                <br />
+                                {name} ({abbreviation})
+                            </p>
+                        )
+                    )
                 }
-            </ul>
 
-            <!-- Appointment action -->
-
-            <div class="actions">
-
-                <a class="btn" href="#contact">
-                    Book an Appointment
-                </a>
-
-            </div>
+            </details>
 
         </div>
 
@@ -106,220 +237,411 @@ import { doctor } from '../../data/doctor';
 </section>
 
 <style>
+
     /* Section layout */
-    
-    :global(.motion-ready) .doctorpic.reveal {
-    transition:
-        opacity 650ms ease,
-        translate 650ms cubic-bezier(0.2, 0.65, 0.25, 1),
-        background-color 350ms ease;
-}
 
     .doctor-section {
         background: var(--bg-primary);
-        transition: background-color 350ms ease;
+        transition: background-color 350ms;
     }
 
-    .split {
+    .profile {
         display: grid;
+
         grid-template-columns:
-            minmax(0, 1fr) minmax(0, 1fr);
-        gap: 75px;
-        align-items: center;
+            40% minmax(0, 1fr);
+
+        grid-template-areas:
+            "photo identity"
+            "photo copy"
+            "registrations background";
+
+        column-gap: 7%;
     }
 
     /* Doctor photograph */
 
     .doctorpic {
-        background: #edf6fb;
+        grid-area: photo;
+        position: relative;
+
         border-radius: 32px;
+
+        background: linear-gradient(
+            145deg, #edf6fb, #d5edfc
+        );
+
         overflow: hidden;
+    }
 
-        max-width: 560px;
-        width: 100%;
-        margin: auto;
-
-        transition: background-color 350ms ease;
+    :global([data-theme="dark"]) .doctorpic {
+        background: linear-gradient(
+            145deg, #20364a, #2b4b67
+        );
     }
 
     .portrait {
-        display: block;
+        position: absolute;
+        inset: auto 0 0;
+
         width: 100%;
-        height: auto;
-        aspect-ratio: 1060 / 938;
+        height: 98%;
 
         object-fit: contain;
         object-position: center bottom;
     }
 
-    /* Doctor information */
+    /* Doctor identity */
 
-    .credentials {
+    .identity {
+        grid-area: identity;
+    }
+
+    .copy {
+        grid-area: copy;
+    }
+
+    .eyebrow {
+        margin-bottom: 12px;
+    }
+
+    h2 {
+        font-size: clamp(36px, 4.4vw, 58px);
+        font-weight: 850;
+    }
+
+    .role {
+        font-size: clamp(18px, 1.6vw, 22px);
+
         color: var(--theme-blue);
+
+        font-weight: 800;
+        margin-top: 7px;
+    }
+
+    .degrees,
+    dl,
+    ul,
+    .actions span,
+    summary span,
+    .journal {
+        color: var(--text-secondary);
+    }
+
+    .degrees {
+        margin-top: 4px;
+    }
+
+    strong,
+    dd {
+        color: var(--text-primary);
+        font-weight: 800;
+    }
+
+    /* Doctor biography */
+
+    .experience {
+        margin-top: 18px;
+        font-size: 18px;
         font-weight: 750;
-        margin: 12px 0 4px;
-        font-size: 19px;
     }
 
     .copy p {
-        margin-top: 20px;
-    }
-
-    .experience {
-        font-weight: 700;
-    }
-    /* Medical registrations */
-
-    .registrations {
-        display: grid;
-        gap: 5px;
-
-        margin-top: 18px;
-        padding-left: 14px;
-
-        border-left: 2px solid var(--theme-blue);
-
-        font-size: 14px;
-        line-height: 1.5;
-        color: var(--text-secondary);
-
-        transition: border-color 350ms ease;
-    }
-
-    .registration {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 2px 8px;
-    }
-
-    .registration strong {
-        font-weight: 700;
-        color: var(--text-primary);
-        white-space: nowrap;
-    }
-    /* Previous hospital experience */
-
-    .hospital-heading {
-        font-size: 18px;
-        margin-top: 24px;
-    }
-
-    .hospitals {
-        display: grid;
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
-        gap: 8px 18px;
-
-        margin: 12px 0 0;
-        padding: 0;
-
-        list-style: none;
-        font-size: 14px;
-        color: var(--text-secondary);
-    }
-
-    .hospitals li {
-        position: relative;
-        padding-left: 12px;
-    }
-
-    .hospitals li::before {
-        content: '•';
-        position: absolute;
-        left: 0;
-        color: var(--theme-blue);
+        margin-top: 10px;
+        line-height: 1.55;
     }
 
     /* Appointment action */
 
     .actions {
-        display: flex;
-        gap: 13px;
-        flex-wrap: wrap;
-        margin-top: 30px;
+        margin-top: 22px;
+
+        display: grid;
+        justify-items: start;
+
+        gap: 8px;
     }
 
-    .btn {
+    svg {
+        width: 20px;
+        height: 20px;
+
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .appointment {
         display: inline-flex;
+        gap: 10px;
+
         align-items: center;
         justify-content: center;
 
-        border: 1px solid var(--color-primary);
         border-radius: var(--radius-full);
 
         padding: 13px 23px;
-        min-height: 48px;
 
-        background: var(--color-primary);
-        color: #ffffff;
+        background: #066fa7;
+        color: white;
 
-        font-weight: 750;
-        line-height: 1.3;
+        font-weight: 800;
 
         transition:
-            transform 220ms ease,
-            box-shadow 220ms ease,
-            background-color 300ms ease;
+            background-color 220ms,
+            transform 220ms;
     }
 
-    .btn:hover {
-        background: #05669d;
-        transform: translateY(-2px);
-        box-shadow: 0 7px 20px #087bb826;
+    .appointment:hover {
+        background: #055e90;
     }
 
-    .btn:active {
-        transform: scale(0.97);
+    .actions span {
+        font-size: 14px;
     }
 
-    /* Dark theme */
+    .actions span a {
+        color: var(--text-primary);
 
-    :global([data-theme="dark"]) .doctorpic {
-        background: #20364a;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    :is(a, summary):focus-visible {
+        outline: 3px solid var(--theme-blue);
+        outline-offset: 4px;
+    }
+
+    /* Medical registrations */
+
+    .registrations {
+        grid-area: registrations;
+        margin: 28px 3% 0;
+    }
+
+    h3 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+
+        color: var(--theme-blue);
+
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+    }
+
+    dl {
+        margin: 13px 0 0;
+        font-size: 15px;
+    }
+
+    dl div {
+        display: flex;
+        justify-content: space-between;
+
+        gap: 10px;
+        margin-top: 7px;
+    }
+
+    dd {
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Professional background */
+
+    .background {
+        grid-area: background;
+        margin-top: 24px;
+    }
+
+    details {
+        border-top: 1px solid var(--border-color);
+    }
+
+    details:last-child {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    summary {
+        position: relative;
+
+        padding: 14px 32px 14px 0;
+
+        cursor: pointer;
+        list-style: none;
+
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    summary span {
+        display: block;
+
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    details[open] summary span {
+        display: none;
+    }
+
+    /* Expand and collapse indicators */
+
+    summary::after {
+        content: '+';
+
+        position: absolute;
+        right: 5px;
+        top: 50%;
+
+        transform: translateY(-50%);
+
+        font-size: 24px;
+        line-height: 1;
+        font-weight: 500;
+
+        color: var(--theme-blue);
+    }
+
+    details[open] summary::after {
+        content: '−';
+    }
+
+    ul {
+        margin: 0 0 16px;
+        padding-left: 20px;
+    }
+
+    li::marker {
+        color: var(--theme-blue);
+    }
+
+    .journal {
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    /* Animations */
+
+    @media (prefers-reduced-motion: no-preference) {
+
+        .appointment:hover {
+            transform: translateY(-2px);
+        }
+
+        details[open] :is(ul, .journal) {
+            animation: showDetails 220ms ease-out;
+        }
+    }
+
+    @keyframes showDetails {
+        from {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
     }
 
     /* Tablet */
 
-    @media (max-width: 900px) {
-        .split {
-            gap: 25px;
+    @media (max-width: 960px) {
+
+        .profile {
+            grid-template-columns:
+                31% minmax(0, 1fr);
+
+            column-gap: 5%;
+
+            grid-template-areas:
+                "photo identity"
+                "copy copy"
+                "registrations registrations"
+                "background background";
+        }
+
+        .identity {
+            align-self: center;
+        }
+
+        .doctorpic {
+            min-height: 195px;
+            border-radius: 24px;
+        }
+
+        h2 {
+            font-size: clamp(30px, 4.6vw, 40px);
+        }
+
+        .registrations {
+            margin: 24px 0 0;
+            max-width: 470px;
         }
     }
 
     /* Mobile */
 
     @media (max-width: 650px) {
-        .doctor-section .container {
-            padding-right: 10px;
+
+        .profile {
+            display: flex;
+            flex-direction: column;
+
+            max-width: 480px;
         }
 
-        .split {
-            grid-template-columns: minmax(0, 1fr);
+        .doctorpic {
+            min-height: 0;
+
+            height: clamp(160px, 46vw, 215px);
+
+            margin-bottom: 20px;
         }
 
-        .hospitals {
-            grid-template-columns: 1fr;
+        .eyebrow {
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: clamp(28px, 8.4vw, 39px);
+        }
+
+        .role,
+        .experience {
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .degrees,
+        dl {
+            font-size: 14px;
+        }
+
+        .copy p,
+        summary {
+            font-size: 16px;
         }
 
         .actions {
-            margin-top: 23px;
-            gap: 8px;
+            text-align: center;
+            justify-items: center;
         }
 
-        .btn {
-            padding: 12px 17px;
-            font-size: 14px;
+        .appointment {
+            width: 100%;
+            padding-inline: 10px;
         }
-    }
 
-    /* Accessibility */
-
-    @media (prefers-reduced-motion: reduce) {
-        .btn:hover,
-        .btn:active {
-            transform: none;
+        .background {
+            margin-top: 18px;
         }
     }
+
 </style>
