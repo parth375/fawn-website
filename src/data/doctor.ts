@@ -3,6 +3,19 @@ export const doctor = {
 
     qualifications: ["MBBS", "DCH"],
 
+    registrations: [
+    {
+        council: "Medical Council of India",
+        abbreviation: "MCI",
+        number: "21463",
+    },
+    {
+        council: "Uttar Pradesh Medical Council",
+        abbreviation: "UPMC",
+        number: "111080",
+    },
+],
+
     designation: "Pediatrician",
 
     specialties: [
