@@ -85,7 +85,14 @@ const structuredData = {
                     name: qualification,
                 })
             ),
-
+            identifier: doctor.registrations.map(
+                (registration) => ({
+                    "@type": "PropertyValue",
+                    propertyID: registration.council,
+                    name: `${registration.abbreviation} Medical Registration`,
+                    value: registration.number,
+                })
+            ),
             knowsAbout: doctor.specialties,
 
             workLocation: {

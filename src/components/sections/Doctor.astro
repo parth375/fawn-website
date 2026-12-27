@@ -44,6 +44,18 @@ import { doctor } from '../../data/doctor';
                 {doctor.specialties.join(' & ')} · {doctor.experience.years}{doctor.experience.suffix} years of experience
             </strong>
 
+            <!-- Medical registrations -->
+
+            <div class="registrations">
+                {
+                    doctor.registrations.map((registration) => (
+                        <div class="registration">
+                            <span>{registration.council}</span>
+                            <strong>Reg. No. {registration.number}</strong>
+                        </div>
+                    ))
+                }
+            </div>
             <p>
                 Dr. Rahul Chauhan provides care for newborns,
                 infants, children and adolescents. His approach
@@ -156,7 +168,36 @@ import { doctor } from '../../data/doctor';
     .experience {
         font-weight: 700;
     }
+    /* Medical registrations */
 
+    .registrations {
+        display: grid;
+        gap: 5px;
+
+        margin-top: 18px;
+        padding-left: 14px;
+
+        border-left: 2px solid var(--theme-blue);
+
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+
+        transition: border-color 350ms ease;
+    }
+
+    .registration {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 2px 8px;
+    }
+
+    .registration strong {
+        font-weight: 700;
+        color: var(--text-primary);
+        white-space: nowrap;
+    }
     /* Previous hospital experience */
 
     .hospital-heading {
